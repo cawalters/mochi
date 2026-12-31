@@ -10,9 +10,12 @@
 <meta name="apple-mobile-web-app-title" content="Mochi Town">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/mochi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/mochi.css">
+<script>
+// The letters load on their own, so slow internet never holds up the game.
+document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mochiy+Pop+One&display=swap' }));
+</script>
+  <script type="module" crossorigin src="./assets/mochi.js?v=5b35a135"></script>
+  <link rel="stylesheet" crossorigin href="./assets/mochi.css?v=ecb7f978">
 </head>
 <body data-mode="loading">
 <div id="game" role="img" aria-label="Mochi's paper world"></div>
@@ -51,6 +54,14 @@
 </section>
 
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden><div id="sheet-card"></div></div>
-<div id="curtain"><p>Cutting out the paper…</p></div>
+<div id="curtain"><div>
+  <svg viewBox="-30 -30 62 62" aria-hidden="true"><circle cx="2" cy="3" r="25" fill="#5a2438" opacity=".25"/><circle r="25" fill="#f5b324"/><circle r="18.5" fill="#ffd466"/><g fill="#a5663a"><circle cx="-6" cy="-6" r="3.6"/><circle cx="6" cy="-6" r="3.6"/><circle cx="-6" cy="6" r="3.6"/><circle cx="6" cy="6" r="3.6"/></g></svg>
+  <p>Cutting out the paper…</p>
+  <button type="button" id="again" class="main" hidden>Try again</button>
+</div></div>
+<script>
+document.getElementById('again').addEventListener('click', function () { location.reload(); });
+setTimeout(function () { if (document.body.dataset.mode === 'loading') document.getElementById('again').hidden = false; }, 12000);
+</script>
 </body>
 </html>
