@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mochi Town</title>
+<meta name="claude:search" content="Playable version of Mochi Town, a cozy cut-paper 2D game. A bunny with an umbrella hops and floats along cookies collecting buttons, then spends them on a street made of clouds with five shops: backgrounds, animals, accessories, houses and decor for a house you can go inside and decorate.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mochi Town">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/mochi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/mochi.css">
+</head>
+<body data-mode="loading">
+<div id="game" role="img" aria-label="Mochi's paper world"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<div id="top">
+  <div id="mark">Mochi</div>
+  <div id="hearts" role="img" aria-label="3 hearts"></div>
+  <div id="purse"><span id="purse-art"></span><span id="purse-n">0</span><span class="sr" id="purse-word"></span></div>
+  <button type="button" id="menu" class="round" aria-label="Settings"></button>
+</div>
+
+<p id="prompt" role="status"></p>
+<p id="toast" role="status"></p>
+<p id="bubble"></p>
+
+<nav id="town-bar" aria-label="Town">
+  <button type="button" id="go-home" class="soft">My house</button>
+  <button type="button" id="go-shop" class="soft">Shops</button>
+  <button type="button" id="go-run" class="main">Go for a run</button>
+</nav>
+
+<section id="shop" aria-labelledby="shop-title">
+  <div class="shop-head">
+    <h2 id="shop-title">Backgrounds</h2>
+    <button type="button" id="shop-act" class="main"></button>
+    <button type="button" id="shop-close" class="soft">Done</button>
+  </div>
+  <div id="cards"></div>
+</section>
+
+<section id="home-bar" aria-label="My house">
+  <button type="button" id="go-out" class="soft">Go outside</button>
+  <div id="chips"></div>
+  <button type="button" id="get-decor" class="main">Get decor</button>
+</section>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden><div id="sheet-card"></div></div>
+<div id="curtain"><p>Cutting out the paper…</p></div>
+</body>
+</html>
